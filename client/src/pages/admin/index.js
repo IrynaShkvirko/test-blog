@@ -4,4 +4,3 @@ export { default as AddBlog } from './AddBlog'
 export { default as ListBlog } from './ListBlog'
 export { default as Comments } from './Comments'
 
-export { default as Analytics } from './Analytics'

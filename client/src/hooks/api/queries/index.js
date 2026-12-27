@@ -5,5 +5,3 @@ export { useAdminBlogs } from './useAdminBlogs'
 export { useAdminComments } from './useAdminComments'
 export { useAdminDashboard } from './useAdminDashboard'
 
-export { useAnalytics } from './useAnalytics'
-export { useAnalyticsDrillDown } from './useAnalyticsDrillDown'
