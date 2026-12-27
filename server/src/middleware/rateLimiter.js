@@ -36,6 +36,18 @@ export const generateLimiter = rateLimit({
   legacyHeaders: false
 })
 
+// Rate limiter for blog view tracking - stop view-count inflation
+export const viewLimiter = rateLimit({
+  windowMs: 60 * 1000, // 1 minute
+  max: 30, // 30 views per minute per IP
+  message: {
+    success: false,
+    message: 'Too many requests. Please slow down.'
+  },
+  standardHeaders: true,
+  legacyHeaders: false
+})
+
 // General API rate limiter
 export const apiLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
