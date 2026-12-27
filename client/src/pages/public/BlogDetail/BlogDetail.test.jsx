@@ -7,10 +7,6 @@ vi.mock('../../../assets/assets', () => ({
   assets: { gradientBackground: '/gradient.png' },
 }))
 
-vi.mock('../../../api/analyticsApi', () => ({
-  analyticsApi: { recordView: vi.fn(() => Promise.resolve()) }
-}))
-
 vi.mock('react-hot-toast', () => ({
   default: { success: vi.fn(), error: vi.fn() },
 }))
