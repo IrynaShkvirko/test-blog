@@ -1,11 +1,18 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { assets } from '../../../assets/assets'
 import { BlogTableItem } from '../../../components/admin'
 import { Loader } from '../../../components/ui'
 import { useAdminDashboard } from '../../../hooks'
 
+const STATUS_OPTIONS = [
+  { label: 'All statuses', value: 'all' },
+  { label: 'Published', value: 'published' },
+  { label: 'Unpublished', value: 'unpublished' }
+]
+
 function Dashboard() {
-  const { dashboardData, loading, refetch } = useAdminDashboard()
+  const [status, setStatus] = useState('all')
+  const { dashboardData, loading, isFetching, refetch } = useAdminDashboard(status)
 
   if (loading) {
     return <Loader />
@@ -42,12 +49,29 @@ function Dashboard() {
 
       {/* Latest Blogs */}
       <div>
-        <div className='flex items-center gap-3 m-4 mt-6 text-gray-600'>
-          <img src={assets.dashboard_icon_4} alt='' />
-          <p className='font-semibold'>Latest Blogs</p>
+        <div className='flex flex-wrap items-center justify-between gap-3 max-w-4xl m-4 mx-0 mt-6 text-gray-600'>
+          <div className='flex items-center gap-3 ml-4'>
+            <img src={assets.dashboard_icon_4} alt='' />
+            <p className='font-semibold'>Latest Blogs</p>
+          </div>
+          <select
+            aria-label='Filter by status'
+            value={status}
+            onChange={(e) => setStatus(e.target.value)}
+            className='border border-gray-300 rounded-md px-3 py-1.5 text-sm bg-white outline-none focus:border-primary'
+          >
+            {STATUS_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
         </div>
 
-        <div className='relative max-w-4xl overflow-x-auto shadow rounded-lg scrollbar-hide bg-white'>
+        <div
+          aria-busy={isFetching}
+          className={`relative max-w-4xl overflow-x-auto shadow rounded-lg scrollbar-hide bg-white ${isFetching ? 'opacity-50 pointer-events-none' : ''}`}
+        >
           <table className='w-full text-sm text-gray-500'>
             <thead className='text-xs text-gray-600 text-left uppercase bg-gray-50'>
               <tr>
@@ -62,7 +86,7 @@ function Dashboard() {
               {dashboardData.recentBlogs.length === 0 ? (
                 <tr>
                   <td colSpan='5' className='text-center py-8 text-gray-400'>
-                    No blogs found
+                    {status === 'all' ? 'No blogs found' : `No ${status} blogs found`}
                   </td>
                 </tr>
               ) : (

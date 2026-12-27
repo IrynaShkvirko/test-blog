@@ -184,7 +184,7 @@ Professional desktop application:
 - `GET /api/admin/comments` — list all comments
 - `POST /api/admin/delete-comment` — body: `{ id }`
 - `POST /api/admin/approve-comment` — body: `{ id }`
-- `GET /api/admin/dashboard` — counts + recent blogs
+- `GET /api/admin/dashboard` — counts + recent blogs; optional `?status=all|published|unpublished` filters the recent blogs
 
 ### Public Blog
 - `GET /api/blog/all` — published blogs

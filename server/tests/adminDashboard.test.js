@@ -32,6 +32,33 @@ describe('Admin Dashboard & Blog Listing', () => {
     })
   })
 
+  it.each([
+    ['published', 'Published'],
+    ['unpublished', 'Draft'],
+  ])('GET /api/admin/dashboard?status=%s filters recent blogs, not totals', async (status, title) => {
+    await createTestBlog(user, { title: 'Published' })
+    await createTestBlog(user, { title: 'Draft', isPublished: false })
+
+    const res = await request(app)
+      .get('/api/admin/dashboard')
+      .query({ status })
+      .set(authHeader(token))
+
+    expect(res.status).toBe(200)
+    expect(res.body.dashboardData.recentBlogs.map((b) => b.title)).toEqual([title])
+    expect(res.body.dashboardData).toMatchObject({ blogs: 2, drafts: 1 })
+  })
+
+  it('GET /api/admin/dashboard rejects an unknown status', async () => {
+    const res = await request(app)
+      .get('/api/admin/dashboard')
+      .query({ status: 'archived' })
+      .set(authHeader(token))
+
+    expect(res.status).toBe(400)
+    expect(res.body.success).toBe(false)
+  })
+
   it('GET /api/admin/blogs returns all blogs including drafts', async () => {
     await createTestBlog(user, { title: 'Published' })
     await createTestBlog(user, { title: 'Draft', isPublished: false })
