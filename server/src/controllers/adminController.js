@@ -97,7 +97,7 @@ export const getDashboard = asyncHandler(async (req, res) => {
     })
   )
 
-  const recentComments = await Comment.find({}).sort({ createdAt: -1 }).limit(6)
+  const recentComments = await Comment.find({}).populate('blog', 'title').sort({ createdAt: -1 }).limit(6)
   const blogs = await Blog.countDocuments()
   const comments = await Comment.countDocuments()
   const drafts = await Blog.countDocuments({ isPublished: false })

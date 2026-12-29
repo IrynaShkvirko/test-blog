@@ -32,6 +32,17 @@ describe('Admin Dashboard & Blog Listing', () => {
     })
   })
 
+  it('GET /api/admin/dashboard includes the blog title on recent comments', async () => {
+    const blog = await createTestBlog(user, { title: 'Commented' })
+    await Comment.create({ blog: blog._id, name: 'A', content: 'Hello' })
+
+    const res = await request(app)
+      .get('/api/admin/dashboard')
+      .set(authHeader(token))
+
+    expect(res.body.dashboardData.recentComments[0].blog.title).toBe('Commented')
+  })
+
   it.each([
     ['published', 'Published'],
     ['unpublished', 'Draft'],

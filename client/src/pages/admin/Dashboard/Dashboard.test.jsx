@@ -14,7 +14,7 @@ vi.mock('../../../context/AppContext', () => ({
 }))
 
 const respond = (recentBlogs) => ({
-  data: { success: true, dashboardData: { blogs: 1, comments: 0, drafts: 0, recentBlogs } },
+  data: { success: true, dashboardData: { blogs: 1, comments: 0, drafts: 0, recentBlogs, recentComments: [] } },
 })
 
 describe('Dashboard status filter', () => {

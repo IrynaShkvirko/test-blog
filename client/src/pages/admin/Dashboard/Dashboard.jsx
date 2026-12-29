@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { assets } from '../../../assets/assets'
-import { BlogTableItem } from '../../../components/admin'
+import { BlogTableItem, RecentComments } from '../../../components/admin'
 import { Loader } from '../../../components/ui'
 import { useAdminDashboard } from '../../../hooks'
 
@@ -103,6 +103,8 @@ function Dashboard() {
           </table>
         </div>
       </div>
+
+      <RecentComments comments={dashboardData.recentComments} onUpdate={refetch} />
     </div>
   )
 }
