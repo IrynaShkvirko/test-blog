@@ -6,7 +6,8 @@ const defaultDashboard = {
   blogs: 0,
   comments: 0,
   drafts: 0,
-  recentBlogs: []
+  recentBlogs: [],
+  recentComments: []
 }
 
 export function useAdminDashboard(status = 'all') {
