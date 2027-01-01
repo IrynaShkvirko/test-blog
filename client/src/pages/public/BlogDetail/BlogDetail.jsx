@@ -1,16 +1,22 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { assets } from '../../../assets/assets'
 import { Navbar, Footer } from '../../../components/layout'
-import { BlogHeader, BlogContent, SocialShare } from '../../../components/blog'
+import { BlogHeader, BlogContent, SocialShare, RelatedPosts } from '../../../components/blog'
 import { CommentList, CommentForm } from '../../../components/comment'
 import { Loader } from '../../../components/ui'
 import { useBlog, useComments } from '../../../hooks'
+import { scrollToTop } from '../../../utils/helpers'
 
 function BlogDetail() {
   const { id } = useParams()
   const { blog, loading: blogLoading } = useBlog(id)
   const { comments, addComment } = useComments(id)
+
+  // Opening a related post keeps this page mounted, so reset the scroll position
+  useEffect(() => {
+    scrollToTop('auto')
+  }, [id])
 
   const handleAddComment = async (commentData) => {
     return await addComment({
@@ -43,6 +49,8 @@ function BlogDetail() {
       <CommentForm onSubmit={handleAddComment} />
       
       <SocialShare />
+      
+      <RelatedPosts blog={blog} />
       
       <Footer />
     </div>
