@@ -17,6 +17,12 @@ vi.mock('../../../components/layout', () => ({
   Footer: () => <footer data-testid="footer">Footer</footer>,
 }))
 
+vi.mock('../../../context/AppContext', () => ({
+  useAppContext: () => ({ blogs: [] }),
+}))
+
+window.scrollTo = vi.fn()
+
 const mockBlog = {
   _id: '1',
   title: 'Test Blog Title',
