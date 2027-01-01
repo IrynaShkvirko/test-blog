@@ -73,8 +73,20 @@ export const getAllComments = asyncHandler(async (req, res) => {
   })
 })
 
+const STATUS_FILTERS = {
+  all: {},
+  published: { isPublished: true },
+  unpublished: { isPublished: false }
+}
+
 export const getDashboard = asyncHandler(async (req, res) => {
-  const recentBlogs = await Blog.find({}).sort({ createdAt: -1 }).limit(6).lean()
+  const { status = 'all' } = req.query
+  if (!Object.hasOwn(STATUS_FILTERS, status)) {
+    return res.status(400).json({ success: false, message: 'Invalid status' })
+  }
+
+  // The filter applies to the latest blogs list only, not to the totals below
+  const recentBlogs = await Blog.find(STATUS_FILTERS[status]).sort({ createdAt: -1 }).limit(6).lean()
 
   // Add comment counts to each blog and transform image URLs
   const blogsWithCounts = await Promise.all(

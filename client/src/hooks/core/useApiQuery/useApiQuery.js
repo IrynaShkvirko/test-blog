@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import toast from 'react-hot-toast'
 
 // Hook for data fetching (GET requests) with auto-fetch on mount
@@ -15,6 +15,7 @@ export function useApiQuery(apiCall, options = {}) {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(enabled)
   const [error, setError] = useState(null)
+  const latestRequest = useRef(0)
 
   const fetchData = useCallback(async () => {
     if (!apiCall) {
@@ -22,11 +23,15 @@ export function useApiQuery(apiCall, options = {}) {
       return
     }
 
+    const requestId = ++latestRequest.current
+
     try {
       setLoading(true)
       setError(null)
       
       const response = await apiCall()
+      // A newer request has started, so this response is out of date
+      if (requestId !== latestRequest.current) return
       
       if (response.data.success) {
         setData(response.data)
@@ -47,6 +52,7 @@ export function useApiQuery(apiCall, options = {}) {
         }
       }
     } catch (err) {
+      if (requestId !== latestRequest.current) return
       const errMsg = err.response?.data?.message || err.message || errorMessage
       setError(errMsg)
       
@@ -58,7 +64,7 @@ export function useApiQuery(apiCall, options = {}) {
         onError(errMsg)
       }
     } finally {
-      setLoading(false)
+      if (requestId === latestRequest.current) setLoading(false)
     }
   }, [apiCall, onSuccess, onError, showErrorToast, errorMessage])
 

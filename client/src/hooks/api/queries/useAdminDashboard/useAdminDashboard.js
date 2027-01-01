@@ -9,19 +9,22 @@ const defaultDashboard = {
   recentBlogs: []
 }
 
-export function useAdminDashboard() {
+export function useAdminDashboard(status = 'all') {
   const { axios } = useAppContext()
   
   const { data, loading, error, refetch } = useApiQuery(
-    () => axios.get('/api/admin/dashboard'),
+    () => axios.get('/api/admin/dashboard', { params: { status } }),
     {
-      errorMessage: MESSAGES.ERROR_GENERIC
+      errorMessage: MESSAGES.ERROR_GENERIC,
+      dependencies: [status]
     }
   )
 
   return {
     dashboardData: data?.dashboardData || defaultDashboard,
-    loading,
+    // Full-page loading only until the first response; later requests keep the page in place
+    loading: loading && !data,
+    isFetching: loading,
     error,
     refetch
   }
